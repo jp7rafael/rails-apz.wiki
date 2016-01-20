@@ -6,11 +6,33 @@
 rails g scaffold Article title:string content:text --no-helper --no-assets
 ```
 
+Através do comando scafold estamos gerando uma rota, modelo, migração do modelo, controle e Views. Sendo que:
+* Modelo: entidade que representa os dados e as regras de negócio.
+* Migração: arquivo que ajuda no controle de versão da estrutura do banco de dados.
+* Controller: responsável pela comunicação com o model e a view.
+* Views: controla a representação visual da informação.
+* Rota: são um mapeamento entre a URL e o método do controller.
+
+Aqui todo o código responsável por inserir, alterar e excluir um artigo é gerado. Nesse código já estão implementados os métodos do controller e as views [REST] (https://pt.wikipedia.org/wiki/REST):
+* Index - Exibe todos artigos.
+* Strore - Cria uma artigo.
+* Show - Exibe um artigo.
+* Update - Atualiza um artigo.
+* Destroy - Remove um artigo.
+
+Os parâmetros "no-helper" e "no-assets" excluem a geração helper e assets. Sendo:
+* Helpers: funções auxiliares a serem utlizadas pela view.
+* Assets: CoffeeScript (é uma liguagem que adiciona elementes ao JavaScript) e SASS (extensão que adiciona recursos ao CSS).
+
 ##### Run migration
 
 ```bash
 rake db:migrate
 ```
+
+Efetivamos as mudanças das migrações no banco de dados.
+
+Por padrão uma nova aplicação rails é iniciada com o banco de dados SQLite. Ele é um banco de dados que grava as informações em um arquivo, então não é preciso configurá-lo.
 
 ##### Access articles in the browser
 
@@ -36,6 +58,8 @@ class ApplicationController < ActionController::Base
   end
 end
 ```
+
+CSRF Token é uma tecnica utilizada para garantir que autenticidade da requisição, e assim evitar uma ataque [CSRF] (https://en.wikipedia.org/wiki/Cross-site_request_forgery). Para falicitar o processo não utilizaremos o token em requisições JSON.
 
 ##### Create article using cURL
 
@@ -71,6 +95,8 @@ class Article < ActiveRecord::Base
 end
 ```
 
+Em nosso modelo defimos as regras de validação, dentre várias lógicas [pré-definidas] (http://guides.rubyonrails.org/active_record_validations.html). Quando houver uma tentativa de salvar o modelo que não respeite as validações, ocorrerá um erro e o objeto não será salvo no banco de dados.
+
 ##### Update default tests fixtures
 
 ```bash
@@ -82,6 +108,8 @@ one:
   title: My title has more than 10 characters
   content: My text has more than 10 characters
 ```
+
+Fixtures são [YAMLs] (https://pt.wikipedia.org/wiki/YAML) que organizam os dados com objetivo de popular o banco de dados mais fácilmente.
 
 ##### Test basic validations using cURL
 
@@ -113,5 +141,7 @@ curl -H "Accept: application/json" \
 git add .
 git commit -m "Add articles CRUD files"
 ```
+
+Adicione uma nova versão para a aplicação.
 
 ##### Next step: [Associations](https://github.com/jp7internet/rails-apz/wiki/Associations)
