@@ -18,6 +18,8 @@ nano test/controllers/articles_controller_test.rb
 ...
 ```
 
+Nós estamos redirecionando para index de Artigos ao invés do show. Então, devemos modificar isso nos testes também.
+
 ##### Run tests
 
 ```bash
@@ -52,6 +54,8 @@ nano test/controllers/articles_controller_test.rb
 ```bash
 rake test test
 ```
+
+Estamos rodando o comando test na pasta test. Poderíamos ter executado apenas um arquivo (passando o caminho), ou um teste específico (passando o caminho e a linha).
 
 ##### Add basic test for article recommendation
 

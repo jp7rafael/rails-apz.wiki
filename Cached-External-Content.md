@@ -1,10 +1,16 @@
 ## Cached External Content
 
+Cache é um armazenamento de dados em um fonte diferente da original com objetivo de acelerar o processo de recuperação dos dados. 
+
+Quando cacheamos os dados externos, podemos utilizá-los independentemente se o servidor externo esteja funcionando ou não.
+
 ##### Install Redis Gem
 
 ```bash
 echo "gem 'redis-rails'" >> Gemfile
 ```
+
+Utilizaremos o Redis para fazer o cache dos dados.
 
 ```bash
 bundle install
@@ -57,12 +63,15 @@ class Weather
   end
 end
 ```
+Apenas atualizamos o cache quando quando mais de 60 min se passarem, para evitar um quantidade muito grande de acesso ao servidor externo.
 
 ##### Create active job
 
 ```bash
 rails g job weather_update
 ```
+
+Um Active Job é uma interface para gerenciamento de Jobs em segundo plano.
 
 ```bash
 nano app/jobs/weather_update_job.rb
@@ -106,6 +115,9 @@ class WeatherController < ApplicationController
 end
 ```
 
+* Show: mostra os dados guardados no cache.
+* Update: atualiza os dados de temperatura.
+
 ##### Replace JS with local URI and show when the data was cached
 
 ```bash
@@ -121,6 +133,10 @@ function weather() {
 }
 ```
 
+Agora ao invés de requisitar os dados em um servidor externo, estamos requisitando em nosso próprio servidor.
+
+Note que precisamos converter a data para milisegundos antes de criar um objeto Date. 
+
 ##### Create task to be executed from time-to-time using cron
 
 ```bash
@@ -134,6 +150,8 @@ task :weather => :environment do
   puts Weather.read
 end
 ```
+
+Cron é um agendador de tarefas que integra sistemas baseados em UNIX.
 
 ##### Restart Redis and Sidekiq with mailers and default
 
@@ -151,6 +169,8 @@ sidekiq -q mailers -q default
 spring stop
 rails c
 ```
+
+Spring é um aplicação que tem por objetivo reduzir o tempo de inicialização de uma aplicação Rails precarregando seus componentes. Estamos parando esse serviço para evitar influência de algum tipo de cache por parte do mesmo.
 
 ```ruby
 Weather.read

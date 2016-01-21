@@ -1,11 +1,15 @@
 ## Captcha
 
+Captcha é teste cognitivo para diferenciar um humano de um computador.
+
 ##### Install Rails Recaptcha Gem
 
 ```bash
 echo "gem 'recaptcha', require: 'recaptcha/rails'" >> Gemfile
 bundle install
 ```
+
+Recaptcha é uma implementação do sistema de captcha.
 
 ##### Add initializer
 
@@ -47,6 +51,8 @@ if @recommendation.valid? && verify_recaptcha(model: @recomendation)...
 else
 ...
 ```
+
+Validação necessária para verificar se o captcha foi preenchido corretamente.
 
 ##### Restart Rails server
 

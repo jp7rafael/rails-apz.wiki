@@ -61,6 +61,8 @@ end
 
 CSRF Token é uma tecnica utilizada para garantir que autenticidade da requisição, e assim evitar uma ataque [CSRF] (https://en.wikipedia.org/wiki/Cross-site_request_forgery). Para falicitar o processo não utilizaremos o token em requisições JSON.
 
+before_action é um filtro que roda antes de uma ação (método) do controller. Também existem filtros que rodam depois (after_action) e no lugar (around_action). No caso estamos usando um skip_before_action que faz com que o filtro verify_authenticity_token não seja executado quando um JSON for requisitado.
+
 ##### Create article using cURL
 
 ```bash

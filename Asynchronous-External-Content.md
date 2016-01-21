@@ -43,6 +43,8 @@ function weather() {
 }
 ```
 
+Utilizamos AJAX (getJSON) devido sua capacidade de carregar o conteúdo de forma assincrona. Assim, a página não fica esperando uma requisição externa para ser carregada. Afinal, não podemos garantir que o servidor externo responderá, nem o tempo que irá demorar para completar essa ação.
+
 ##### Open any page in the browser and check for weather info
 
 ```bash
