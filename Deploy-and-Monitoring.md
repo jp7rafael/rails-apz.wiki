@@ -1,5 +1,7 @@
 ## Deploy and Monitoring
 
+Deploy são todas as atividades necessárias para tornar sua aplicação disponível para uso em um servidor de aplicações. Pra realizar essa tarefa utilizaremos o Heroku (uma plataforma de automatização de deploy).
+
 ##### Change database to Postgres replacing sqlite3 with pg
 
 ```bash
@@ -10,6 +12,7 @@ nano Gemfile
 # Use Postgres as the database for Active Record
 gem 'pg'
 ```
+O Heroku não tem suporte ao banco de dados SQLite, pois ele não possuí um sistema de dados persistente. A cada novo deploy para o Heroku, uma nova maquina é alocada para rodar a aplicação, e todos os dados são descartados. Por isso, utilizaremos o Postgres como banco de dados.
 
 ```bash
 bundle install
@@ -60,6 +63,8 @@ open http://localhost:3000
 heroku create
 ```
 
+O Heroku possui uma toolbelt que facilita a manipulação do app no servidor.
+
 ##### Get host name
 
 ```bash
@@ -91,6 +96,9 @@ heroku config:set \
 heroku addons:create heroku-postgresql:hobby-dev
 heroku addons:create heroku-redis:hobby-dev
 ```
+Heroku addons são serviços que possuem um integração com o servidor do Heroku.
+
+Utilizaremos o heroku-postgresql como nosso banco de dados e heroku-redis como nosso servidor redis.
 
 ##### Install Unicorn as the app server and add rails_12factor
 
@@ -105,6 +113,10 @@ gem 'rails_12factor'
 bundle install
 ```
 
+Unicorn é um servidor HTTP que possui uma maior eficiência em relação ao servidor padrão do Rails. Ele aproveita os recursos do kernel de sistema baseados em Unix para prover concorrência (execução simultânea de processos) a aplicação.
+
+Por causa do Gemfile o Heroku automaticamente identifica que estamos utilizando Ruby on Rails.
+
 ##### Create Procfile for Unicorn and Sidekiq
 
 ```bash
@@ -115,6 +127,8 @@ nano Procfile
 web: bundle exec unicorn -p $PORT -c ./config/unicorn.rb
 worker: bundle exec sidekiq -q mailers -q default
 ```
+
+Procfile é um arquivo de especificação do que precisa ser executado para sua aplicação. Cada comando é executado em um dyno (um servidor) diferente.
 
 ##### Create Unicorn config
 
@@ -147,6 +161,9 @@ after_fork do |server, worker|
 end
 ```
 
+Aqui configuramos como queremos que o Unicorn lide com os proceeso para nossa aplicação. Para nossa aplicação essa configuração é válida.
+[Mais detalhes de configuração](http://unicorn.bogomips.org/Unicorn/Configurator.html).
+
 ##### Add Heroku to Git
 
 ```bash
@@ -162,11 +179,17 @@ git push heroku master
 heroku run rake db:migrate
 ```
 
+Cada push para o Heroku será o deploy de uma nova versão da aplicação.
+
+Como o banco de dados está vazio precisamos rodar as migrações.
+
 ##### Start worker dyno
 
 ```bash
 heroku ps:scale worker=1
 ```
+
+O Web é iniciado por padrão, mas o worker temos que iniciar manualmente. Podemos iniciar varias instâncias tanto para o servidor web, quanto para o worker.
 
 ##### Open the app
 
@@ -184,5 +207,7 @@ heroku restart
 ```bash
 heroku addons:open papertrail
 ```
+
+Papertrail é uma plataforma que facilita a visualização dos logs da aplicação.
 
 ##### Next step: [Update README](https://github.com/jp7internet/rails-apz/wiki/Update-README)
