@@ -6,6 +6,8 @@
 rails g mailer ArticleMailer
 ```
 
+Mailers é uma etrutura do framework que permite enviar e-mails da nosssa aplicação.
+
 ##### Add action to mailer
 
 ```bash
@@ -20,6 +22,8 @@ class ArticleMailer < ApplicationMailer
   end
 end
 ```
+
+Assim como nos controllers a view de recomendação por e-mail tem o mesmo nome do método.
 
 ##### Create the view
 
@@ -67,6 +71,8 @@ nano config/application.rb
     }
 ...
 ```
+
+Aqui trocamos a configuração de e-mail para obter a variáveis de acordo com o ambiente.
 
 ```bash
 rails s
