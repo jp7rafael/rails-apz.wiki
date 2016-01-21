@@ -9,12 +9,21 @@ rails g simple_form:install --bootstrap
 rails s
 ```
 
+Bootstrap SASS é uma biblioteca que gerencia o boostrap no Asset pipeline do Rails.
+
+Asset pipeline é uma maneira de compilar os assets. Ele faz a minificação e compressão dos arquivos.
+
+Minificação é uma técnica que remove todos os carecteres não necessários, como espaços em branco, novas linas, comentários, etc. Ele faz com que os arquivos possuam um tamanho menor, porém deixa mais difícil a depuração do código.
+
 ##### Add Bootstrap Sprokets to JS, remove application.css and create application.scss
 
 ```bash
 echo "//= require bootstrap-sprockets" >> app/assets/javascripts/application.js
 rm app/assets/stylesheets/application.css
 ```
+Sprockets é a maneira que o Rails compila e serve os Assest.
+
+Estamos adicionado o JavaScript do boostrap na aplicação e removemos o arquivo "application.css" porque utilizaremos o SASS.
 
 ```bash
 nano app/assets/stylesheets/application.scss
@@ -24,6 +33,8 @@ nano app/assets/stylesheets/application.scss
 @import "bootstrap-sprockets";
 @import "bootstrap";
 ```
+
+Adicionamos os estilos do boostrap na aplicação.
 
 ##### Add basic HTML to layout
 
@@ -48,6 +59,8 @@ nano app/views/layouts/application.html.erb
 </div>
 ```
 
+Aqui adicionamos as classes do bootstrap que acrescentam o estilo e mudam o visual dos elementos HTML.
+
 ##### Generate welcome page
 
 ```bash
@@ -64,6 +77,8 @@ nano config/routes.rb
 Rails.application.routes.draw do
   root 'welcome#index'
 ```
+
+Para nossa página de Welcome precisamos apenas da rota index.
 
 ##### Customize view
 

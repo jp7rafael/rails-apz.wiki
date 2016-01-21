@@ -70,6 +70,8 @@ curl -H "Accept: application/json" \
      --data "article[content]=My Article Content"
 ```
 
+cURL é uma ferramenta que permite fazer requisições a partir do console.
+
 ##### Open articles in the browser and check if the new record was created
 
 ```bash

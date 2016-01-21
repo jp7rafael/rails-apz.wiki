@@ -12,6 +12,8 @@ rails g scaffold Author name:string email:string --no-helper --no-assets
 rails g migration AddAuthorToArticles author:references
 ```
 
+Essa migração tem por objetivo relacionar os Artigos com os Autores, por meio dela já são geradas as chaves estrangeiras que concretizam o relacionamento no banco de dados.
+
 ```bash
 nano app/models/article.rb
 ```
@@ -21,6 +23,8 @@ class Article < ActiveRecord::Base
   belongs_to :author
   ..
 ```
+
+Também precisamos adicionar as relações a nível de modelo, assim o framework se encarregará de criar os metodos que facilitam encontrar os Artigos e Autores relacionados.
 
 ```bash
 nano app/models/author.rb
@@ -49,6 +53,8 @@ nano app/controllers/articles_controller.rb
     end
 ...
 ```
+
+Aqui estamos permitindo que além do título e do conteúdo, a identifição do autor também possa ser atribuída pela interface. Se não o colocássemos como permitido, ele só poderia ser alterado a nível de modelo.
 
 ##### Create author using cURL
 
@@ -123,6 +129,8 @@ nano app/views/articles/show.html.erb
 ```bash
 nano app/views/articles/index.json.jbuilder
 ```
+
+Jbuilder é o arquivo no qual se pode definir como será o retorno das requisições JSON.
 
 ```ruby
 json.extract! article, :id, :title, :content, :author

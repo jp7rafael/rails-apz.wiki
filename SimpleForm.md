@@ -7,6 +7,9 @@ echo "gem 'simple_form'" >> Gemfile
 bundle install
 rails s
 ```
+Bundle é um gerenciador de dependências ruby. Quando o comando "bulde install" é executado ele instala os pacotes presentes no Gemfile, respeitando as versões especificadas. Quando nenhuma versão é informada ele utiliza a útima versão.
+
+SimpleForm é uma biblioteca que facilita a criação de formulários.
 
 ##### Simplify authors form
 
@@ -21,6 +24,8 @@ nano app/views/authors/_form.html.erb
   <%= f.button :submit %>
 <% end %>
 ```
+
+Com o SimpleForm precisamos escrever bem menos código para construir o formulário. Ele automaticamente irá gerar os labels e os inputs para cada campo.
 
 ##### Simplify articles form
 
