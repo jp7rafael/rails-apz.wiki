@@ -75,7 +75,7 @@ redis-server
 sidekiq -q mailers
 ```
 
-comando responsável por processar o jobs dos mailers que estão na fila.
+Comando responsável por processar os jobs dos mailers que estão na fila.
 
 ##### Restart Rails server
 

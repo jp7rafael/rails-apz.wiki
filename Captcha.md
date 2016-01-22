@@ -25,6 +25,8 @@ Recaptcha.configure do |config|
 end
 ```
 
+Initializers são arquivos de configurações personalizados que são carregados automaticamente pelo framework.
+
 ##### Add tags and controller check
 
 ```bash

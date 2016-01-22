@@ -15,7 +15,7 @@ Bootstrap SASS é uma biblioteca que gerencia o boostrap no Asset pipeline do Ra
 
 Asset pipeline é uma maneira de compilar os assets. Ele faz a minificação e compressão dos arquivos.
 
-Minificação é uma técnica que remove todos os carecteres não necessários, como espaços em branco, novas linas, comentários, etc. Ele faz com que os arquivos possuam um tamanho menor, porém deixa mais difícil a depuração do código.
+Minificação é uma técnica que remove todos os caracteres não necessários, como espaços em branco, novas linhas, comentários, etc. Ele faz com que os arquivos possuam um tamanho menor, porém deixa mais difícil a depuração do código.
 
 ##### Add Bootstrap Sprokets to JS, remove application.css and create application.scss
 
@@ -25,7 +25,7 @@ rm app/assets/stylesheets/application.css
 ```
 Sprockets é a maneira que o Rails compila e serve os Assest.
 
-Estamos adicionado o JavaScript do boostrap na aplicação e removemos o arquivo "application.css" porque utilizaremos o SASS.
+Estamos adicionando o JavaScript do Boostrap na aplicação e removemos o arquivo "application.css" porque utilizaremos o SASS.
 
 ```bash
 nano app/assets/stylesheets/application.scss
@@ -36,7 +36,7 @@ nano app/assets/stylesheets/application.scss
 @import "bootstrap";
 ```
 
-Adicionamos os estilos do boostrap na aplicação.
+Adicionamos os estilos do Boostrap na aplicação.
 
 ##### Add basic HTML to layout
 
@@ -61,7 +61,7 @@ nano app/views/layouts/application.html.erb
 </div>
 ```
 
-Aqui adicionamos as classes do bootstrap que acrescentam o estilo e mudam o visual dos elementos HTML.
+Aqui adicionamos as classes do Bootstrap que acrescentam o estilo e mudam o visual dos elementos HTML.
 
 ##### Generate welcome page
 

@@ -20,6 +20,10 @@ class Recommendation
 end
 ```
 
+O attr_accessor automaticamente inclui os métodos para acessar e modificar as variáveis article e email.
+
+O include ao "ActiveModel::Model" disponibiliza os métodos presentes nesse módulo.
+
 ##### Generate recommendation controller
 
 ```bash
@@ -39,6 +43,10 @@ nano config/routes.rb
   end
 ...
 ```
+
+Estamos restringindo as rotas porque não utilizaremos as demais.
+
+Os "nested resources" permitem criar uma camada MVC filha. Assim só conseguiremos ter recomendações relacionadas a um artigo pai.
 
 ##### Add recommendations link
 

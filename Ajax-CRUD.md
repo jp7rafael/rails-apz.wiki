@@ -35,11 +35,11 @@ $(document).ready(ready);
 $(document).on('page:load', ready);
 ```
 
-Aqui estamos fazendo com que as respostas às requisições utilizando "data-remote" sejam inseridas dentro da modal.
+Aqui estamos fazendo com que as respostas às requisições utilizando "data-remote" sejam inseridas dentro da modal. 
 
-Também escondemos a modal quando a requisição de um formulário obteve código de sucesso, ou exibimos os erros quando há erros.
+Também escondemos a modal quando a requisição de um formulário obteve código de sucesso, ou exibimos os erros quando há erros. 
 
-Modal é um modelo HTML de um dialogo pop-up que adicionaremos abaixo.
+Modal é um modelo HTML de um diálogo pop-up que adicionaremos abaixo.
 
 ##### Change application controller to not render layout for XHR requests
 
@@ -56,7 +56,7 @@ nano app/controllers/application_controller.rb
 
 Aqui manteremos o template HTML como padrão, mas o desabilitaremos se for uma requisição AJAX.
 
-AJAX é uma maneira de enviar requisições assincronas utilizando o JavaScript. Removendo a necessidade de recarregar a página para completar a operação.
+AJAX é uma maneira de enviar requisições assíncronas utilizando o JavaScript. Removendo a necessidade de recarregar a página para completar a operação.
 
 ##### Change articles controller save to redirect to index after success
 
@@ -102,7 +102,7 @@ nano app/views/articles/index.html.erb
 <%= link_to 'New Article Using Ajax', new_article_path, class: 'btn btn-primary', remote: true %>
 ```
 
-data-remote é a estrutura que ativa o funcionamento JavaScript não intrusivo. Com este atributo marcado com "true", o JQuery UJS irá automáticamente enviar as requisições utilizando AJAX.
+data-remote é a estrutura que ativa o funcionamento JavaScript não intrusivo. Com este atributo marcado com "true", o JQuery UJS irá automaticamente enviar as requisições utilizando AJAX. 
 
 JQuery UJS é a biblioteca do Rails que implementa o JavaScript não intrusivo. Tem como objetivo separar o JavaScript da estrutura front-end.
 

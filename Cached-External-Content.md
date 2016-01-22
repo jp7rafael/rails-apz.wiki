@@ -1,6 +1,6 @@
 ## Cached External Content
 
-Cache é um armazenamento de dados em um fonte diferente da original com objetivo de acelerar o processo de recuperação dos dados. 
+Cache é um armazenamento de dados em uma fonte diferente da original com objetivo de acelerar o processo de recuperação dos dados. 
 
 Quando cacheamos os dados externos, podemos utilizá-los independentemente se o servidor externo esteja funcionando ou não.
 
@@ -63,7 +63,7 @@ class Weather
   end
 end
 ```
-Apenas atualizamos o cache quando quando mais de 60 min se passarem, para evitar um quantidade muito grande de acesso ao servidor externo.
+Apenas atualizamos o cache quando quando mais de 60 minutos se passarem, para evitar uma quantidade muito grande de acesso ao servidor externo.
 
 ##### Create active job
 
@@ -135,7 +135,7 @@ function weather() {
 
 Agora ao invés de requisitar os dados em um servidor externo, estamos requisitando em nosso próprio servidor.
 
-Note que precisamos converter a data para milisegundos antes de criar um objeto Date. 
+Note que precisamos converter a data para milissegundos antes de criar um objeto Date.
 
 ##### Create task to be executed from time-to-time using cron
 
@@ -170,7 +170,7 @@ spring stop
 rails c
 ```
 
-Spring é um aplicação que tem por objetivo reduzir o tempo de inicialização de uma aplicação Rails precarregando seus componentes. Estamos parando esse serviço para evitar influência de algum tipo de cache por parte do mesmo.
+Spring é um aplicação que tem por objetivo reduzir o tempo de inicialização de uma aplicação Rails pré carregando seus componentes. Estamos parando esse serviço para evitar influência de algum tipo de cache por parte do mesmo.
 
 ```ruby
 Weather.read

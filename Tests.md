@@ -141,6 +141,6 @@ git add .
 git commit -m "Add basic tests"
 ```
 
-Para não deixar o tutorial demasiadamente longo, não faremos testes para todo o sistema. Porém, é recomendável que se tenha corbertura para grande parte do código.
+Para não deixar o tutorial demasiadamente longo, não faremos testes para todo o sistema. Porém, é recomendável que se tenha cobertura para grande parte do código.
 
 ##### Next step: [Continuous Integration](https://github.com/jp7internet/rails-apz/wiki/Continuous-Integration)

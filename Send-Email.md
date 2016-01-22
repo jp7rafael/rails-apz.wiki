@@ -6,7 +6,7 @@
 rails g mailer ArticleMailer
 ```
 
-Mailers é uma etrutura do framework que permite enviar e-mails da nosssa aplicação.
+Mailers é uma estrutura do framework que permite enviar e-mails da nossa aplicação.
 
 ##### Add action to mailer
 
@@ -23,7 +23,7 @@ class ArticleMailer < ApplicationMailer
 end
 ```
 
-Assim como nos controllers a view de recomendação por e-mail tem o mesmo nome do método.
+Assim como nos controllers, a view de recomendação por e-mail deve ter o mesmo nome do método.
 
 ##### Create the view
 
@@ -103,7 +103,7 @@ nano config/environments/development.rb
 rails c
 ```
 
-Comando que incia o terminal com o ambiente de sua aplicação.
+Comando que inicia o terminal com o ambiente de sua aplicação.
 
 ```ruby
 ArticleMailer.recommend(Article.first, 'jp@jp7.com.br').deliver_now

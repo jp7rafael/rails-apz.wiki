@@ -7,7 +7,7 @@ echo "gem 'simple_form'" >> Gemfile
 bundle install
 rails s
 ```
-Bundle é um gerenciador de dependências ruby. Quando o comando "bulde install" é executado ele instala os pacotes presentes no Gemfile, respeitando as versões especificadas. Quando nenhuma versão é informada ele utiliza a útima versão.
+Bundle é um gerenciador de dependências Ruby. Quando o comando "bundle install" é executado ele instala os pacotes presentes no Gemfile, respeitando as versões especificadas. Quando nenhuma versão é informada ele utiliza a última.
 
 SimpleForm é uma biblioteca que facilita a criação de formulários.
 

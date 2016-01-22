@@ -12,7 +12,8 @@ nano Gemfile
 # Use Postgres as the database for Active Record
 gem 'pg'
 ```
-O Heroku não tem suporte ao banco de dados SQLite, pois ele não possuí um sistema de dados persistente. A cada novo deploy para o Heroku, uma nova maquina é alocada para rodar a aplicação, e todos os dados são descartados. Por isso, utilizaremos o Postgres como banco de dados.
+
+O Heroku não tem suporte ao banco de dados SQLite, pois ele não possui um sistema de dados persistente. A cada novo deploy para o Heroku, uma nova máquina é alocada para rodar a aplicação, e todos os dados são descartados. Por isso, utilizaremos o Postgres como banco de dados.
 
 ```bash
 bundle install
@@ -96,7 +97,7 @@ heroku config:set \
 heroku addons:create heroku-postgresql:hobby-dev
 heroku addons:create heroku-redis:hobby-dev
 ```
-Heroku addons são serviços que possuem um integração com o servidor do Heroku.
+Heroku addons são serviços que possuem uma integração com o servidor do Heroku. 
 
 Utilizaremos o heroku-postgresql como nosso banco de dados e heroku-redis como nosso servidor redis.
 
@@ -161,7 +162,8 @@ after_fork do |server, worker|
 end
 ```
 
-Aqui configuramos como queremos que o Unicorn lide com os proceeso para nossa aplicação. Para nossa aplicação essa configuração é válida.
+Aqui configuramos como queremos que o Unicorn lide com os processos para nossa aplicação. 
+Para nossa aplicação essa configuração é válida. 
 [Mais detalhes de configuração](http://unicorn.bogomips.org/Unicorn/Configurator.html).
 
 ##### Add Heroku to Git
