@@ -1,8 +1,8 @@
 ## Jobs Queue
 
-Enviar e-mails diretamente na aplicação é uma tarefa que pode consumir um grande tempo, visto que depende de uma requisição externa para envio da menssagem. Por isso, uma boa prática é fazer com que está tarefa seja processada mais tarde em segundo plano.
+Enviar e-mails diretamente na aplicação é uma tarefa que pode consumir um grande tempo, visto que depende de uma requisição externa para envio da mensagem. Por isso, uma boa prática é fazer com que está tarefa seja processada mais tarde em segundo plano. 
 
-Para isso salvamos nossa tarefa em uma fila de Jobs a serem realizados. Quando o job é completado ele é removido da fila. Caso ele falhe ele será reinserido na fila para uma nova tentaiva, quando atinge o número máximo de tentativas ele também é removido da fila.
+Para isso salvamos nossa tarefa em uma fila de Jobs a serem realizados. Quando o job é completado ele é removido da fila. Caso ele falhe ele será reinserido na fila para uma nova tentativa, quando atinge o número máximo de tentativas ele é removido da fila.
 
 ##### Install Redis using Homebrew
 
@@ -75,7 +75,7 @@ redis-server
 sidekiq -q mailers
 ```
 
-Commando responsável por processar o jobs dos mailers que estão na fila.
+comando responsável por processar o jobs dos mailers que estão na fila.
 
 ##### Restart Rails server
 

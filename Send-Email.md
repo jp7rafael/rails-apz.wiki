@@ -103,6 +103,8 @@ nano config/environments/development.rb
 rails c
 ```
 
+Comando que incia o terminal com o ambiente de sua aplicação.
+
 ```ruby
 ArticleMailer.recommend(Article.first, 'jp@jp7.com.br').deliver_now
 ```

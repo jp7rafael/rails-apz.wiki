@@ -6,7 +6,7 @@
 rails g scaffold Article title:string content:text --no-helper --no-assets
 ```
 
-Através do comando scafold estamos gerando uma rota, modelo, migração do modelo, controle e Views. Sendo que:
+Através do comando scaffold estamos gerando uma rota, modelo, migração do modelo, controller e riews. Sendo que:
 * Modelo: entidade que representa os dados e as regras de negócio.
 * Migração: arquivo que ajuda no controle de versão da estrutura do banco de dados.
 * Controller: responsável pela comunicação com o model e a view.
@@ -15,7 +15,7 @@ Através do comando scafold estamos gerando uma rota, modelo, migração do mode
 
 Aqui todo o código responsável por inserir, alterar e excluir um artigo é gerado. Nesse código já estão implementados os métodos do controller e as views [REST] (https://pt.wikipedia.org/wiki/REST):
 * Index - Exibe todos artigos.
-* Strore - Cria uma artigo.
+* Store - Cria uma artigo.
 * Show - Exibe um artigo.
 * Update - Atualiza um artigo.
 * Destroy - Remove um artigo.
@@ -24,15 +24,17 @@ Os parâmetros "no-helper" e "no-assets" excluem a geração helper e assets. Se
 * Helpers: funções auxiliares a serem utlizadas pela view.
 * Assets: CoffeeScript (é uma liguagem que adiciona elementes ao JavaScript) e SASS (extensão que adiciona recursos ao CSS).
 
+Não os utilizaremos.
+
 ##### Run migration
 
 ```bash
 rake db:migrate
 ```
 
-Efetivamos as mudanças das migrações no banco de dados.
+Efetiva as mudanças estruturais do banco de dados.
 
-Por padrão uma nova aplicação rails é iniciada com o banco de dados SQLite. Ele é um banco de dados que grava as informações em um arquivo, então não é preciso configurá-lo.
+Por padrão uma nova aplicação Rails é iniciada com o banco de dados SQLite. Ele é um banco de dados que grava as informações em um arquivo, então não é preciso configurá-lo.
 
 ##### Access articles in the browser
 
@@ -59,7 +61,7 @@ class ApplicationController < ActionController::Base
 end
 ```
 
-CSRF Token é uma tecnica utilizada para garantir que autenticidade da requisição, e assim evitar uma ataque [CSRF] (https://en.wikipedia.org/wiki/Cross-site_request_forgery). Para falicitar o processo não utilizaremos o token em requisições JSON.
+CSRF Token é uma técnica utilizada para garantir que autenticidade da requisição, e assim evitar ataques [CSRF] (https://en.wikipedia.org/wiki/Cross-site_request_forgery). Para facilitar o processo não utilizaremos o token em requisições JSON.
 
 before_action é um filtro que roda antes de uma ação (método) do controller. Também existem filtros que rodam depois (after_action) e no lugar (around_action). No caso estamos usando um skip_before_action que faz com que o filtro verify_authenticity_token não seja executado quando um JSON for requisitado.
 
@@ -99,7 +101,9 @@ class Article < ActiveRecord::Base
 end
 ```
 
-Em nosso modelo defimos as regras de validação, dentre várias lógicas [pré-definidas] (http://guides.rubyonrails.org/active_record_validations.html). Quando houver uma tentativa de salvar o modelo que não respeite as validações, ocorrerá um erro e o objeto não será salvo no banco de dados.
+Em nosso modelo definimos as regras de validação dentre várias lógicas [pré-definidas] (http://guides.rubyonrails.org/active_record_validations.html). Quando houver uma tentativa de salvar o modelo que não respeite as validações, ocorrerá um erro e o objeto não será salvo no banco de dados.
+
+Validações são úteis para garantir que os dados salvos são válidos para sua aplicação.
 
 ##### Update default tests fixtures
 
@@ -113,7 +117,7 @@ one:
   content: My text has more than 10 characters
 ```
 
-Fixtures são [YAMLs] (https://pt.wikipedia.org/wiki/YAML) que organizam os dados com objetivo de popular o banco de dados mais fácilmente.
+Fixtures são [YAMLs] (https://pt.wikipedia.org/wiki/YAML) que organizam os dados com objetivo de popular o banco de dados mais facilmente.
 
 ##### Test basic validations using cURL
 

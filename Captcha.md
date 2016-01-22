@@ -1,6 +1,6 @@
 ## Captcha
 
-Captcha é teste cognitivo para diferenciar um humano de um computador.
+Captcha é teste cognitivo para diferenciar um humano de um computador, utilizado como ferramenta anti-spam.
 
 ##### Install Rails Recaptcha Gem
 

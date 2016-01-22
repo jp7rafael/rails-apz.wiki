@@ -1,5 +1,7 @@
 ## Setup
 
+Abra o terminal para começarmos.
+
 ##### Install Rails globally
 
 ```bash
@@ -14,7 +16,7 @@ Para iniciar instalamos o Rails de versão 4.2.3.
 rails new rails-apz
 ```
 
-Criamos uma nova aplicação chamada rails-apz.
+Criamos uma nova aplicação chamada Rails-apz.
 
 ##### Enter in the app directory
 

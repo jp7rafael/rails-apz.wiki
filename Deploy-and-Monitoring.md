@@ -1,6 +1,6 @@
 ## Deploy and Monitoring
 
-Deploy são todas as atividades necessárias para tornar sua aplicação disponível para uso em um servidor de aplicações. Pra realizar essa tarefa utilizaremos o Heroku (uma plataforma de automatização de deploy).
+Deploy são todas as atividades necessárias para tornar sua aplicação disponível para uso em um servidor de aplicações. Para realizar essa tarefa utilizaremos o Heroku (uma plataforma de automatização de deploy).
 
 ##### Change database to Postgres replacing sqlite3 with pg
 

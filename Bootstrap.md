@@ -1,5 +1,7 @@
 ## Bootstrap
 
+Bootstrap é framework para desenvolvimento front-end responsivo.
+
 ##### Add Bootstrap gem, generate SimpleForm for Bootstrap and restart server
 
 ```bash

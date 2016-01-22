@@ -24,7 +24,7 @@ class Article < ActiveRecord::Base
   ..
 ```
 
-Também precisamos adicionar as relações a nível de modelo, assim o framework se encarregará de criar os metodos que facilitam encontrar os Artigos e Autores relacionados.
+Também precisamos adicionar as relações a nível de modelo, assim o framework se encarregará de criar os métodos que facilitam encontrar os Artigos e Autores relacionados.
 
 ```bash
 nano app/models/author.rb
@@ -54,7 +54,7 @@ nano app/controllers/articles_controller.rb
 ...
 ```
 
-Aqui estamos permitindo que além do título e do conteúdo, a identifição do autor também possa ser atribuída pela interface. Se não o colocássemos como permitido, ele só poderia ser alterado a nível de modelo.
+Aqui estamos permitindo que além do título e do conteúdo, a identificação do autor também possa ser atribuída pela interface. Se não o colocássemos como permitido, esses campos só poderia ser alterado a nível de modelo.
 
 ##### Create author using cURL
 
